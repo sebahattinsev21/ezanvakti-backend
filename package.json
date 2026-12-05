@@ -1,0 +1,17 @@
+{
+  "name": "muslumanim-prayer-proxy",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Server-side Diyanet prayer-time proxy",
+  "scripts": {
+    "start": "node src/server.js",
+    "verify:imsakiyem": "node scripts/verify-imsakiyem-live.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22 <27"
+  },
+  "devDependencies": {
+    "railway": "^3.19.1"
+  }
+}
