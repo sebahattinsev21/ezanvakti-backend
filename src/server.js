@@ -497,9 +497,20 @@ if (require.main === module) {
       : createDiyanetClient(configuration());
   }
   catch {
-    console.error(JSON.stringify({ event: 'configuration_error', code: 'INVALID_SERVER_CONFIGURATION' }));
-    process.exit(1);
-  }
+   catch (error) {
+  console.error(JSON.stringify({
+    event: 'configuration_error',
+    code: 'INVALID_SERVER_CONFIGURATION',
+    reason: error instanceof Error ? error.message : 'Unknown error'
+  }));
+  process.exit(1);catch (error) {
+  console.error(JSON.stringify({
+    event: 'configuration_error',
+    code: 'INVALID_SERVER_CONFIGURATION',
+    reason: error instanceof Error ? error.message : 'Unknown error'
+  }));
+  process.exit(1);
+}
   const server = createServer({ client });
   const port = Number(process.env.PORT || 8080);
   const host = process.env.HOST || '127.0.0.1';
